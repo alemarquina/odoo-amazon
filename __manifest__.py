@@ -6,6 +6,7 @@
     'category': 'State',
     'depends': [
         'product',
+        'vex_syncronizer',
     ],
     'data': [
         'views/amazon_info.xml',  
