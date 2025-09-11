@@ -7,3 +7,6 @@ class VexInstanceInherit(models.Model):
         selection_add=[('amazon', 'Amazon')],
         ondelete={'amazon': 'cascade'}
     )
+    
+    amazon_access_token = fields.Char(string='Access Token')
+    amazon_refresh_token = fields.Char(string='Refresh Token')
