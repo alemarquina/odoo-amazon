@@ -10,6 +10,7 @@
     ],
     'data': [
         'views/amazon_info.xml',  
+        'views/vex_instance_inherit.xml'
     ],
     'demo': [
         ''
