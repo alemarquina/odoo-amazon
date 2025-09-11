@@ -8,13 +8,7 @@
             <field name="arch" type="xml">
                 <xpath expr="//page[@name='introduction']" position="inside">
                     <div invisible="store_type != 'amazon'">
-                       <group string="Amazon SP-API Token">
-                            <group>
-                                <field name="amazon_access_token"/>
-                                <field name="amazon_refresh_token"/>
-                            </group>
-                        </group>                        
-                    <h3>
+                        <h3>
                             <i class="fa fa-amazon"/>
                             How to get your Amazon (SP-API) credentials
                         </h3>
