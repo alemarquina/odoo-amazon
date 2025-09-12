@@ -17,6 +17,12 @@ class VexInstanceInherit(models.Model):
     amz_user_nick = fields.Char(string='Nick', readonly=True)
     amz_user_id = fields.Char(string='User ID', readonly=True)
 
+    # Keys tab fields (from image)
+    url_get_server_code = fields.Char(string='Url Get Server Code', default='https://sellercentral.amazon.com/apps/authorize/consent')
+    server_code = fields.Char(string='Server Code')
+    access_token = fields.Char(string='Access Token')
+    refresh_token = fields.Char(string='Refresh Token')
+
     def action_get_amazon_user_id(self):
 
         """
@@ -28,3 +34,9 @@ class VexInstanceInherit(models.Model):
         self.amz_user_nick = 'Test Nick'
         self.amz_user_id = '123456789'
         return True
+
+    def update_token(self):
+        """
+        Method for UPDATE TOKEN button - currently does nothing as requested
+        """
+        pass

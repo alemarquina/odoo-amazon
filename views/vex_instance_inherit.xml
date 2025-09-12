@@ -79,6 +79,21 @@
                     </page>
                 </xpath>
 
+                <!-- Keys tab -->
+                <xpath expr="//page[@name='sync_queue']" position="after">
+                    <page string="Keys" name="keys" invisible="store_type != 'amazon'">
+                        <group>
+                            <field name="url_get_server_code" string="Url Get Server Code"/>
+                            <field name="server_code" string="Server Code"/>
+                            <button name="update_token" type="object" 
+                                    class="btn-primary" 
+                                    icon="fa-refresh"
+                                    string="UPDATE TOKEN"/>
+                            <field name="access_token" string="Access Token"/>
+                            <field name="refresh_token" string="Refresh Token"/>
+                        </group>
+                    </page>
+                </xpath>
 
             </field>
         </record>
