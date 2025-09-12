@@ -81,7 +81,7 @@
 
                 <!-- Keys tab -->
                 <xpath expr="//page[@name='sync_queue']" position="after">
-                    <page string="Keys" name="keys" invisible="store_type != 'amazon'">
+                    <page string="Keys" name="keys" invisible=" status != 'keys' or store_type != 'amazon'">
                         <group>
                             <field name="url_get_server_code" string="Url Get Server Code"/>
                             <field name="server_code" string="Server Code"/>
