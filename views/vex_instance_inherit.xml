@@ -95,6 +95,8 @@
                     </page>
                 </xpath>
 
+                <!-- Amazon Options -->
+
                 <xpath expr="//page[@name='sync_queue']" position="after">
                     <page string="Amazon Options" name="amazon_options"
                         invisible="status != 'settings' or store_type != 'amazon'">
