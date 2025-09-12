@@ -56,7 +56,7 @@
 
                 <!-- Etapa Initial Settings Vista Heredando -->
 
-                 <xpath expr="//page[@name='sync_queue']" position="before">
+                <xpath expr="//page[@name='sync_queue']" position="before">
                     <page string="Initial Settings AMZ" name="initial_settings_amz"
                         invisible="status != 'initial_settings' or store_type != 'amazon'">
                         <group>
@@ -78,7 +78,6 @@
                         </group>
                     </page>
                 </xpath>
-
 
             </field>
         </record>
