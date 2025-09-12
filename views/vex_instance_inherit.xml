@@ -6,6 +6,7 @@
             <field name="model">vex.instance</field>
             <field name="inherit_id" ref="vex_syncronizer.vex_instance_view_form"/>
             <field name="arch" type="xml">
+            
                 <xpath expr="//page[@name='introduction']" position="inside">
                     <div invisible="store_type != 'amazon'">
                         <h3>
@@ -52,6 +53,33 @@
                         </p>
                     </div>
                 </xpath>
+
+                <!-- Etapa Initial Settings Vista Heredando -->
+
+                 <xpath expr="//page[@name='sync_queue']" position="before">
+                    <page string="Initial Settings AMZ" name="initial_settings_amz"
+                        invisible="status != 'initial_settings' or store_type != 'amazon'">
+                        <group>
+                            <group string="APP CREDENTIALS">
+                                <field name="amz_client_id"/>
+                                <field name="amz_client_secret" widget="password"/>
+                                <field name="amz_redirect_uri"/>
+                                <field name="amz_marketplace_id"/>
+                                <field name="amz_default_currency_id"/>
+                            </group>
+                            <group string="USER AUTHENTICATION">
+                                <field name="amz_user_nick"/>
+                                <field name="amz_user_id"/>
+                                <button name="action_get_amazon_user_id"
+                                        type="object"
+                                        string="Obtener User ID"
+                                        class="oe_highlight"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+
+
             </field>
         </record>
     </data>
