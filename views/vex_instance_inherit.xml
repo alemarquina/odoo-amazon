@@ -64,9 +64,7 @@
                                 <field name="amz_client_id"/>
                                 <field name="amz_client_secret" widget="password"/>
                                 <field name="amz_redirect_uri"/>
-                                <field name="amz_marketplace_id"/>
-                                <field name="amz_default_currency_id"/>
-                            </group>
+                                </group>
                             <group string="USER AUTHENTICATION">
                                 <field name="amz_user_nick"/>
                                 <field name="amz_user_id"/>
@@ -82,15 +80,16 @@
                 <!-- Keys tab -->
                 <xpath expr="//page[@name='sync_queue']" position="after">
                     <page string="Keys" name="keys" invisible=" status != 'keys' or store_type != 'amazon'">
-                        <group>
-                            <field name="url_get_server_code" string="Url Get Server Code"/>
-                            <field name="server_code" string="Server Code"/>
-                            <button name="update_token" type="object" 
-                                    class="btn-primary" 
-                                    icon="fa-refresh"
-                                    string="UPDATE TOKEN"/>
-                            <field name="access_token" string="Access Token"/>
-                            <field name="refresh_token" string="Refresh Token"/>
+                        <group> <group> <field name="url_get_server_code"/>
+                                <field name="server_code"/>
+                                <button name="update_token" type="object" 
+                                        class="btn-primary" 
+                                        icon="fa-refresh"
+                                        string="UPDATE TOKEN"/>
+                            </group>
+                            <group> <field name="access_token"/>
+                                <field name="refresh_token"/>
+                            </group>
                         </group>
                     </page>
                 </xpath>
