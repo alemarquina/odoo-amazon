@@ -9,8 +9,9 @@
         'vex_syncronizer',
     ],
     'data': [
+        'data/ir_cron.xml',
         'views/amazon_info.xml',  
-        'views/vex_instance_inherit.xml'
+        'views/vex_instance_inherit.xml',
     ],
     'demo': [
         ''

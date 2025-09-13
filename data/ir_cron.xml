@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cron_refresh_amazon_tokens" model="ir.cron">
+        <field name="name">Update toke each 6 hours</field>
+        <field name="model_id" ref="model_vex_instance"/>
+        <field name="state">code</field>
+        <field name="code">model.update_token()</field>
+        <field name="interval_number">6</field>
+        <field name="interval_type">hours</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+</odoo>
