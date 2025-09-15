@@ -10,14 +10,16 @@
     ],
     'data': [
         'data/ir_cron.xml',
+        'security/security.xml',
+        'views/menus.xml',
         'views/amazon_info.xml',  
         'views/vex_instance_inherit.xml',
     ],
     'demo': [
         ''
     ],
-    'auto_install': False,
-    'application': False,
+    'auto_install': True,
+    'application': True,
     'assets': {
     }
 }
