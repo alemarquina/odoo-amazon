@@ -14,6 +14,7 @@
         'views/menus.xml',
         'views/inherit_products_template.xml',  
         'views/inherit_vex_instance.xml',
+        'views/products_views.xml'
     ],
     'demo': [
         ''

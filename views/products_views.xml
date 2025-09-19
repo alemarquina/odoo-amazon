@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Products Template -->
+
+    <record id="action_amazon_product_template" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Here you can create and manage product templates for Amazon.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_amazon_submenu_product_template"
+        name="Products"
+        parent="odoo-amazon.manu_main_amazon_products"
+        action="action_amazon_product_template"
+        sequence="10"/>
+
+    <!-- Variantes de Producto -->
+
+    <record id="action_amazon_product_variant" model="ir.actions.act_window">
+        <field name="name">Variantes de Producto</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Here you can manage individual product variants.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_amazon_submenu_product_variant"
+        name="Variantes de Producto"
+        parent="odoo-amazon.manu_main_amazon_products"
+        action="action_amazon_product_variant"
+        sequence="20"/>
+</odoo>
