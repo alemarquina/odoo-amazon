@@ -1,43 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- Products Template -->
-
+     <!-- Products Template -->
     <record id="action_amazon_product_template" model="ir.actions.act_window">
-        <field name="name">Products</field>
+        <field name="name">Products Template</field>
         <field name="res_model">product.template</field>
-        <field name="view_mode">tree,form,kanban</field>
+        <field name="view_mode">tree,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                Here you can create and manage product templates for Amazon.
+                Create a new product template
             </p>
         </field>
     </record>
 
-    <menuitem
-        id="menu_amazon_submenu_product_template"
-        name="Products"
-        parent="odoo-amazon.manu_main_amazon_products"
+    <menuitem 
+        id="menu_amazon_product_template"
+        name="Product Template"
+        parent="manu_main_amazon_products"
         action="action_amazon_product_template"
         sequence="10"/>
 
-    <!-- Variantes de Producto -->
+    <!-- Products Variant -->
 
     <record id="action_amazon_product_variant" model="ir.actions.act_window">
-        <field name="name">Variantes de Producto</field>
+        <field name="name">Product Variant</field>
         <field name="res_model">product.product</field>
-        <field name="view_mode">tree,form,kanban</field>
+        <field name="view_mode">tree,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                Here you can manage individual product variants.
+                Create a new product variant
             </p>
         </field>
     </record>
 
-    <menuitem
-        id="menu_amazon_submenu_product_variant"
-        name="Variantes de Producto"
-        parent="odoo-amazon.manu_main_amazon_products"
+    <menuitem 
+        id="menu_amazon_product_variant"
+        name="Product Variant"
+        parent="manu_main_amazon_products"
         action="action_amazon_product_variant"
         sequence="20"/>
 </odoo>

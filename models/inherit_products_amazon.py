@@ -74,3 +74,16 @@ class AmazonProducts(models.Model):
         required=True,
         help='Name of amazon')
     
+class ProductProduct(models.Model):
+    _inherit = 'product.product'
+
+    amz_is_product = fields.Boolean(
+        string='Is product Amazon',
+        compute='_compute_amz_is_product',
+        store=True
+    )
+
+    def _compute_amz_is_product(self):
+        for rec in self:
+            rec.amz_is_product = bool(rec.product_tmpl_id.amz_product_id)
+    

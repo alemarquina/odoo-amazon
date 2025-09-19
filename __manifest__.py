@@ -7,6 +7,8 @@
     'depends': [
         'product',
         'vex_syncronizer',
+        'stock'
+        
     ],
     'data': [
         'data/ir_cron.xml',
