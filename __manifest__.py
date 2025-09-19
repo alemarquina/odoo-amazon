@@ -20,6 +20,7 @@
     ],
     'auto_install': True,
     'application': True,
+    'web_icon': 'odoo-amazon/static/description/icon.png',
     'assets': {
     }
 }

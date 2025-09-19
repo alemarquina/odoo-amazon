@@ -7,12 +7,64 @@
         <field name="context">{'default_state_filter': 'all'}</field>
     </record>
     <menuitem 
-        id="menu_main_amazon_store"
+        id="menu_main_odoo_amazon_store"
         name="Amazon"
-        action="amazon_store_open_instances" 
+        action="amazon_store_open_instances"
+        web_icon="odoo-amazon,static/description/icon.png" 
         />
-    <menuitem id="menu_odoo_amazon_root"
-        name="Amazon"
-        web_icon="odoo-amazon,static/description/ico.png"
-        sequence="10"/>    
+    
+    <record id="odoo_amazon_store_open_orders" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="res_model">amazon.orders</field>
+        <field name="view_mode">kanban,form</field>
+        <field name="context">{'default_state_filter': 'all'}</field>
+    </record>
+    <menuitem 
+        id="manu_main_amazon_orders"
+        name="Orders"
+        parent="menu_main_odoo_amazon_store"
+        sequence="10"
+        action="odoo_amazon_store_open_orders" 
+        />
+    <record id="odoo_amazon_store_open_clients" model="ir.actions.act_window">
+        <field name="name">clients</field>
+        <field name="res_model">amazon.clients</field>
+        <field name="view_mode">kanban,form</field>
+        <field name="context">{'default_state_filter': 'all'}</field>
+    </record>
+    <menuitem 
+        id="manu_main_amazon_clients"
+        name="Clients"
+        parent="menu_main_odoo_amazon_store"
+        sequence="11"
+        action="odoo_amazon_store_open_clients" 
+        /> 
+    
+    <record id="odoo_amazon_store_amazon_categories" model="ir.actions.act_window">
+        <field name="name">Categories</field>
+        <field name="res_model">amazon.categories</field>
+        <field name="view_mode">kanban,form</field>
+        <field name="context">{'default_state_filter': 'all'}</field>
+    </record>
+    <menuitem 
+        id="manu_main_amazon_categories"
+        name="Categories"
+        parent="menu_main_odoo_amazon_store"
+        sequence="12"
+        action="odoo_amazon_store_amazon_categories" 
+        />  
+        
+    <record id="odoo_amazon_store_amazon_products" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">amazon.products</field>
+        <field name="view_mode">kanban,form</field>
+        <field name="context">{'default_state_filter': 'all'}</field>
+    </record>
+    <menuitem 
+        id="manu_main_amazon_products"
+        name="Products"
+        parent="menu_main_odoo_amazon_store"
+        sequence="13"
+        action="odoo_amazon_store_amazon_products" 
+        />    
 </odoo>
