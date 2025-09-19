@@ -65,34 +65,6 @@ class ProductTemplate(models.Model):
         ('QUALIFICATION_REQUIRED','Qualification Required'),
     ], string='Category', help="The category of the issue with the listing.")
 
-    class AmazonOrders(models.Model):
-        _name = 'amazon.orders'
-        _description = 'Amazon Orders' 
-        _order = 'name'
-        name = fields.Char(
-            string='Name',
-            required=True,
-            help='Name of amazon')
-
-    class AmazonClients(models.Model):
-        inherit ="res.partner"
-        _name = 'amazon.clients'
-        _description = 'Amazon Clients' 
-        _order = 'name'
-        name = fields.Char(
-            string='Name',
-            required=True,
-            help='Name of amazon')
-
-    class AmazonCategories(models.Model):
-        _name = 'amazon.categories'
-        _description = 'Amazon Categories' 
-        _order = 'name'
-        name = fields.Char(
-            string='Name',
-            required=True,
-            help='Name of amazon')
-
     class AmazonProducts(models.Model):
         _name = 'amazon.products'
         _description = 'Amazon Products' 

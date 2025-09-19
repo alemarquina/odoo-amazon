@@ -12,8 +12,8 @@
         'data/ir_cron.xml',
         'security/security.xml',
         'views/menus.xml',
-        'views/amazon_info.xml',  
-        'views/vex_instance_inherit.xml',
+        'views/inherit_products_template.xml',  
+        'views/inherit_vex_instance.xml',
     ],
     'demo': [
         ''
