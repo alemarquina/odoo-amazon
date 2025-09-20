@@ -1,4 +1,4 @@
-from odoo import models, fields
+from odoo import models, fields, api
 
 class ProductTemplate(models.Model):
     _inherit = 'product.template'
@@ -31,6 +31,19 @@ class ProductTemplate(models.Model):
     amz_created_date = fields.Datetime(string='Created Date', help="The date this listing was first created on Amazon.")
     amz_last_updated_date = fields.Datetime(string='Last Updated Date', help="The last time this listing's data was updated on Amazon.")
     amz_main_image = fields.Char(string='Main Image', help="URL for the main, high-resolution product image.")
+
+    is_amazon_marketplace = fields.Boolean(
+        string="Is Amazon Marketplace",
+        compute='_compute_is_amazon_marketplace',
+        store=True        
+    )
+
+    @api.depends('marketplace_ids')
+    def _compute_is_amazon_marketplace(self):
+        for template in self:
+            template.is_amazon_marketplace = any(
+                marketplace.name == 'Amazon' for marketplace in template.marketplace_ids
+            )
 
     # Offers 
 
@@ -73,17 +86,3 @@ class AmazonProducts(models.Model):
         string='Name',
         required=True,
         help='Name of amazon')
-    
-class ProductProduct(models.Model):
-    _inherit = 'product.product'
-
-    amz_is_product = fields.Boolean(
-        string='Is product Amazon',
-        compute='_compute_amz_is_product',
-        store=True
-    )
-
-    def _compute_amz_is_product(self):
-        for rec in self:
-            rec.amz_is_product = bool(rec.product_tmpl_id.amz_product_id)
-    

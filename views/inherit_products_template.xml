@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <record id="view_product_template_amazon_form" model="ir.ui.view">
-        <field name="name">product.template.amazon.form</field>
+    <record id="product_template_view_form_amazon_specific" model="ir.ui.view">
+        <field name="name">product.template.form.amazon.specific</field>
         <field name="model">product.template</field>
-        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="inherit_id" ref="vex_syncronizer.view_product_template_form_meli"/>
         <field name="arch" type="xml">
+            
+            <xpath expr="//field[@name='marketplace_ids']" position="attributes">
+                <attribute name="readonly">0</attribute>
+            </xpath>
+            
             <xpath expr="//notebook" position="inside">
-                <page string="Amazon Info">
+                <field name="is_amazon_marketplace" invisible="1"/>
+                <page string="Amazon Info" invisible="is_amazon_marketplace == False">
                     <notebook>
                         <page string="General Information">
                             <group string="General Info">
@@ -40,7 +46,6 @@
                                 </group>
                             </group>
                         </page>
-
                         <page string="Offers">
                             <group>
                                 <field name="amz_offer_type"/>
@@ -48,14 +53,12 @@
                                 <field name="amz_audience"/>
                             </group>
                         </page>
-
                         <page string="Fulfillment Availability">
                              <group>
                                 <field name="amz_fulfillment_channel"/>
                                 <field name="amz_quantity"/>
                             </group>
                         </page>
-
                         <page string="Issues">
                             <group>
                                 <field name="amz_code"/>
@@ -67,6 +70,8 @@
                     </notebook>
                 </page>
             </xpath>
+
         </field>
     </record>
+    
 </odoo>
