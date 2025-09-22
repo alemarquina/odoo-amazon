@@ -13,6 +13,7 @@
     'data': [
         'data/ir_cron.xml',
         'security/security.xml',
+        'wizard/wizard_action.xml',
         'views/menus.xml',
         'views/inherit_products_template.xml',  
         'views/inherit_vex_instance.xml',

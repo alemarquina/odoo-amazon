@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vex_import_wizard_amazon" model="ir.ui.view">
+        <field name="name">vex.import.wizard.amazon</field>
+        <field name="model">vex.import.wizard.amazon</field>
+        <field name="arch" type="xml">
+            <form string="Import From Amazon">
+                <group>
+                    <field name="instance"/>
+                    <field name="vex_actions"/>
+                    <field name="import_unit"/>
+                    <field name="resource_id" invisible="not import_unit"/>
+                    <field name="date_start" invisible="vex_actions != 'order' or import_unit"/>
+                    <field name="date_end" invisible="vex_actions != 'order' or import_unit"/>
+                </group>
+                <footer>
+                    <button name="action_synchronize" string="Synchronize" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_open_vex_import_wizard_amazon" model="ir.actions.act_window">
+        <field name="name">Import Amazon --&gt; Odoo</field>
+        <field name="res_model">vex.import.wizard.amazon</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="vex_import_wizard_amazon"/>
+    </record>
+</odoo>
+
+

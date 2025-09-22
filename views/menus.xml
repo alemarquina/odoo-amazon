@@ -26,18 +26,19 @@
         sequence="10"
         action="odoo_amazon_store_open_orders" 
         />
-    <record id="odoo_amazon_store_open_clients" model="ir.actions.act_window">
-        <field name="name">clients</field>
-        <field name="res_model">amazon.clients</field>
-        <field name="view_mode">kanban,form</field>
-        <field name="context">{'default_state_filter': 'all'}</field>
+    <record id="action_amazon_clients" model="ir.actions.act_window">
+        <field name="name">Clientes</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[("customer_rank", ">", 0)]</field>
+        <field name="context">{"search_default_customer": 1}</field>
     </record>
     <menuitem 
         id="manu_main_amazon_clients"
-        name="Clients"
+        name="Clientes"
         parent="menu_main_odoo_amazon_store"
         sequence="11"
-        action="odoo_amazon_store_open_clients" 
+        action="action_amazon_clients" 
         /> 
     
     <record id="odoo_amazon_store_amazon_categories" model="ir.actions.act_window">
@@ -66,5 +67,22 @@
         parent="menu_main_odoo_amazon_store"
         sequence="13"
         action="odoo_amazon_store_amazon_products" 
-        />    
+        /> 
+    
+    <menuitem 
+        id="menu_amazon_actions_root"
+        name="Actions"
+        parent="menu_main_odoo_amazon_store"
+        action="action_open_vex_import_wizard_amazon"
+        sequence="20"
+        />
+    <menuitem 
+        id="menu_amazon_import_to_odoo"
+        name="Import Amazon --> Odoo"
+        parent="menu_amazon_actions_root"
+        action="action_open_vex_import_wizard_amazon"
+        sequence="1"
+        />
+    
+ 
 </odoo>
