@@ -68,24 +68,37 @@ class VexInstanceInherit(models.Model):
         return True
 
     def update_token(self):
-        """
-        Toma el Server Code y lo intercambia por un Access Token y Refresh Token.
-        """
+
         self.ensure_one()
-        payload = {
-            'grant_type': 'authorization_code',
-            'code': self.server_code,
-            'redirect_uri': self.amz_redirect_uri,
-            'client_id': self.amz_client_id,
-            'client_secret': self.amz_client_secret,
-        }
+        
         url = "https://api.amazon.com/auth/o2/token"
+        payload = {}
+
+        if self.refresh_token:
+            payload = {
+                'grant_type': 'refresh_token',
+                'refresh_token': self.refresh_token,
+                'client_id': self.amz_client_id,
+                'client_secret': self.amz_client_secret,
+            }
+        elif self.server_code:
+            payload = {
+                'grant_type': 'authorization_code',
+                'code': self.server_code,
+                'redirect_uri': self.amz_redirect_uri,
+                'client_id': self.amz_client_id,
+                'client_secret': self.amz_client_secret,
+            }
+        else:
+            return True
+
         response = requests.post(url, data=payload)
+        
         if response.status_code == 200:
             data = response.json()
             self.write({
                 'access_token': data.get('access_token'),
-                'refresh_token': data.get('refresh_token'),
-                'server_code': False,
+                'refresh_token': data.get('refresh_token', self.refresh_token),
             })
+            
         return True
