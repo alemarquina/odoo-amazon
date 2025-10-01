@@ -67,37 +67,29 @@
         parent="menu_main_odoo_amazon_store"
         sequence="13"
         action="odoo_amazon_store_amazon_products" 
-        />   
-
-    <record id="action_open_amazon_config_wizard" model="ir.actions.act_window">
-        <field name="name">Select Instance</field>
-        <field name="res_model">res.config.settings</field>
-        <field name="view_mode">form</field>
-        <field name="target">new</field>
-        <field name="view_id" ref="view_amazon_config_settings_form"/>
-    </record>
-
-    <menuitem
-        id="menu_amazon_select_instance_config"
-        name="Select Instance"
-        parent="menu_main_odoo_amazon_store"
-        sequence="14"
-        action="action_open_amazon_config_wizard"
-    />
-
-      <menuitem 
+        /> 
+    
+    <menuitem 
         id="menu_amazon_actions_root"
         name="Actions"
         parent="menu_main_odoo_amazon_store"
         action="action_open_vex_import_wizard_amazon"
         sequence="15"
+        />    
+
+    <menuitem
+        id="menu_amazon_select_instance_config"
+        name="Select Instance"
+        parent="menu_amazon_actions_root"
+        sequence="1"
+        action="action_open_select_instance_amazon"
         />
+
     <menuitem 
         id="menu_amazon_import_to_odoo"
         name="Import Amazon --> Odoo"
         parent="menu_amazon_actions_root"
-        action="action_open_vex_import_wizard_amazon"
-        sequence="1"
-        />
-
+        sequence="2"
+        action="action_open_vex_import_wizard_amazon"        
+        />   
 </odoo>
