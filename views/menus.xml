@@ -41,18 +41,18 @@
         action="action_amazon_clients" 
         /> 
     
-    <record id="odoo_amazon_store_amazon_categories" model="ir.actions.act_window">
+    <record id="action_amazon_categories" model="ir.actions.act_window">
         <field name="name">Categories</field>
-        <field name="res_model">amazon.categories</field>
-        <field name="view_mode">kanban,form</field>
-        <field name="context">{'default_state_filter': 'all'}</field>
+        <field name="res_model">product.category</field>
+        <field name="view_mode">tree,form</field>        
     </record>
+
     <menuitem 
         id="manu_main_amazon_categories"
         name="Categories"
         parent="menu_main_odoo_amazon_store"
         sequence="12"
-        action="odoo_amazon_store_amazon_categories" 
+        action="action_amazon_categories" 
         />  
         
     <record id="odoo_amazon_store_amazon_products" model="ir.actions.act_window">
@@ -67,14 +67,30 @@
         parent="menu_main_odoo_amazon_store"
         sequence="13"
         action="odoo_amazon_store_amazon_products" 
-        /> 
-    
-    <menuitem 
+        />   
+
+    <record id="action_open_amazon_config_wizard" model="ir.actions.act_window">
+        <field name="name">Select Instance</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_amazon_config_settings_form"/>
+    </record>
+
+    <menuitem
+        id="menu_amazon_select_instance_config"
+        name="Select Instance"
+        parent="menu_main_odoo_amazon_store"
+        sequence="14"
+        action="action_open_amazon_config_wizard"
+    />
+
+      <menuitem 
         id="menu_amazon_actions_root"
         name="Actions"
         parent="menu_main_odoo_amazon_store"
         action="action_open_vex_import_wizard_amazon"
-        sequence="20"
+        sequence="15"
         />
     <menuitem 
         id="menu_amazon_import_to_odoo"
@@ -83,6 +99,5 @@
         action="action_open_vex_import_wizard_amazon"
         sequence="1"
         />
-    
- 
+
 </odoo>

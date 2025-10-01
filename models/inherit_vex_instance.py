@@ -26,10 +26,6 @@ class VexInstanceInherit(models.Model):
 
     def _cron_refresh_amazon_tokens(self):
 
-        """
-            Función para el cron que actualiza los access tokens de Amazon.
-        """
-
         amazon_instances = self.env['vex.instance'].search([
             ('store_type', '=', 'amazon'),
             ('refresh_token', '!=', False)

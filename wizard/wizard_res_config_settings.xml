@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record id="view_amazon_config_settings_form" model="ir.ui.view">
+        <field name="name">amazon.config.settings.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="arch" type="xml">
+            <form string="Select Instance" class="oe_form_configuration">
+                <sheet>
+                    <group>
+                        <label for="amz_default_instance_id"/>
+                        <div>
+                            <field name="amz_default_instance_id" class="oe_inline"/>
+                        </div>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Apply" name="execute" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+                </form>
+        </field>
+    </record>   
+    
+</odoo>

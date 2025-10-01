@@ -13,11 +13,13 @@
     'data': [
         'data/ir_cron.xml',
         'security/security.xml',
-        'wizard/wizard_action.xml',
-        'views/menus.xml',
+        'wizard/wizard_action.xml',        
+        'wizard/wizard_res_config_settings.xml',
         'views/inherit_products_template.xml',  
         'views/inherit_vex_instance.xml',
-        'views/products_views.xml'
+        'views/products_views.xml',
+        'views/category_views.xml',
+        'views/menus.xml',
     ],
     'demo': [
         ''

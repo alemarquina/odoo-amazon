@@ -1,11 +1,21 @@
 from odoo import models, fields
 
-
 class WizardActionAmazon(models.TransientModel):
     _name = "vex.import.wizard.amazon"
     _description = "Wizard to import data from Amazon into Odoo"
 
-    instance = fields.Many2one('vex.instance', string='Instance', required=True)
+    def _get_default_instance(self):
+        param = self.env['ir.config_parameter'].sudo().get_param('odoo_amazon.default_instance_id')        
+        return int(param) if param else False
+
+    instance = fields.Many2one(
+        'vex.instance', 
+        string='Instance', 
+        required=True,
+        default=_get_default_instance,
+        readonly=True
+    )
+
     vex_actions = fields.Selection([
         ('category', 'Categories'),
         ('product', 'Products'),
@@ -15,15 +25,8 @@ class WizardActionAmazon(models.TransientModel):
 
     import_unit = fields.Boolean(string='Import Unit')
     resource_id = fields.Char(string='Amazon Resource ID')
-
     date_start = fields.Date(string='Start Date')
     date_end = fields.Date(string='End Date')
 
     def action_synchronize(self):
-        """Trigger the synchronization based on selected options.
-        This is a placeholder to be implemented with actual API calls.
-        """
-        # Intentionally left minimal; implement integration logic here.
         return True
-
-

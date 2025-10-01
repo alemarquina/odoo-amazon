@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="amz_product_category_view_tree" model="ir.ui.view">
+        <field name="name">product.category.view.tree.amazon</field>
+        <field name="model">product.category</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" string="Product Category"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_amazon_categories" model="ir.actions.act_window">
+        <field name="name">Categories</field>
+        <field name="res_model">product.category</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
+        <field name="view_ids" eval="[(5, 0, 0), 
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('amz_product_category_view_tree')})            
+        ]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No categories found for the Amazon marketplace.
+            </p>
+        </field>
+    </record>
+
+</odoo>
