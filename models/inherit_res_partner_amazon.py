@@ -1,8 +1,8 @@
 from odoo import models, fields
 
-class AmazonCategories(models.Model):
-    _name = 'amazon.categories'
-    _description = 'Amazon Categories' 
+class AmazonClients(models.Model):
+    _inherit ="res.partner"    
+    _description = 'Amazon Clients' 
     _order = 'name'
     name = fields.Char(
         string='Name',

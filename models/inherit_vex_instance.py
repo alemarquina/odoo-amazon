@@ -21,8 +21,8 @@ class VexInstanceInherit(models.Model):
 
     url_get_server_code = fields.Char(string='Url Get Server Code', default='https://sellercentral.amazon.com/apps/authorize/consent')
     server_code = fields.Char(string='Server Code')
-    access_token = fields.Char(string='Access Token', readonly=True)
-    refresh_token = fields.Char(string='Refresh Token', readonly=True)
+    access_token = fields.Text(string='Access Token', readonly=True)
+    refresh_token = fields.Text(string='Refresh Token', readonly=True)
 
     def _cron_refresh_amazon_tokens(self):
 
@@ -44,10 +44,6 @@ class VexInstanceInherit(models.Model):
                 instance.write({'access_token': data.get('access_token')})
 
     def action_get_amazon_user_id(self):
-
-        """
-            Pendiente por construir (user id)
-        """
 
         self.ensure_one()
         url = "https://api.amazon.com/user/profile"

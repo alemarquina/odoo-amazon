@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
+    <!-- Product Template -->
+
     <record id="view_amazon_product_template_tree" model="ir.ui.view">
         <field name="name">product.template.tree.amazon</field>
-        <field name="model">product.template</field>
+        <field name="model">product.template</field>        
         <field name="arch" type="xml">
             <tree>
                 <field name="name" string="Product Name"/>
@@ -18,27 +20,9 @@
                 <field name="amz_health_score" string="Health Score"/>
             </tree>
         </field>
-    </record>
+    </record>   
 
-    <record id="action_amazon_product_template" model="ir.actions.act_window">
-        <field name="name">Product Template</field>
-        <field name="res_model">product.template</field>
-        <field name="view_mode">tree,form</field>
-        <field name="view_ids" eval="[(5, 0, 0),
-            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_amazon_product_template_tree')}),
-            (0, 0, {'view_mode': 'form', 'view_id': ref('odoo-amazon.product_template_view_form_amazon_specific')})
-        ]"/>
-        <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
-    </record>
-
-    <menuitem
-        id="menu_amazon_product_template"
-        name="Product Template"
-        parent="manu_main_amazon_products"
-        action="action_amazon_product_template"
-        sequence="10"/>
-
-        <!-- Product Variant -->
+    <!-- Product Variant -->
 
     <record id="view_amazon_product_variant_kanban" model="ir.ui.view">
         <field name="name">product.product.kanban.amazon</field>
@@ -67,6 +51,8 @@
             </kanban>
         </field>
     </record>
+
+    <!-- Product Product -->
     
     <record id="view_amazon_product_variant_tree" model="ir.ui.view">
         <field name="name">product.product.tree.amazon</field>
@@ -82,26 +68,4 @@
         </field>
     </record>
 
-    <record id="action_amazon_product_variant" model="ir.actions.act_window">
-        <field name="name">Product Variant</field>
-        <field name="res_model">product.product</field>
-        <field name="view_mode">kanban,tree,form</field>
-        <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
-        <field name="view_ids" eval="[(5, 0, 0),
-            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_amazon_product_variant_kanban')}),
-            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_amazon_product_variant_tree')})
-        ]"/>
-        <field name="help" type="html">
-            <p class="o_view_nocontent_smiling_face">
-                No product variants were found for the Amazon marketplace.
-            </p>
-        </field>
-    </record>
-
-    <menuitem
-        id="menu_amazon_product_variant"
-        name="Product Variant"
-        parent="manu_main_amazon_products"
-        action="action_amazon_product_variant"
-        sequence="20"/>
 </odoo>

@@ -1,7 +1,7 @@
 from odoo import models, fields
 
 class AmazonOrders(models.Model):
-    _name = 'amazon.orders'
+    _inherit = 'sale.order'
     _description = 'Amazon Orders' 
     _order = 'name'
     name = fields.Char(

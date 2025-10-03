@@ -9,27 +9,27 @@
         <field name="perm_unlink" eval="1"/>
         <field name="perm_read" eval="1"/>
     </record>
-    <record id="model_access_amazon_orders" model="ir.model.access">
-        <field name="name">model.access.amazon.orders</field>
-        <field name="model_id" ref="odoo-amazon.model_amazon_orders"/>
+    <record id="model_access_sale_order_amazon" model="ir.model.access">
+        <field name="name">model.access.sale.order_amazon</field>
+        <field name="model_id" ref="odoo-amazon.model_sale_order"/>
         <field name="group_id" ref=""/>
         <field name="perm_create" eval="1"/>
         <field name="perm_write" eval="1"/>
         <field name="perm_unlink" eval="1"/>
         <field name="perm_read" eval="1"/>
     </record>   
-    <record id="model_access_amazon_clients" model="ir.model.access">
-        <field name="name">model.access.amazon.clients</field>
-        <field name="model_id" ref="odoo-amazon.model_amazon_clients"/>
+    <record id="model_access_res_partner_amazon" model="ir.model.access">
+        <field name="name">model.access.res_partner_amazon</field>
+        <field name="model_id" ref="odoo-amazon.model_res_partner"/>
         <field name="group_id" ref=""/>
         <field name="perm_create" eval="1"/>
         <field name="perm_write" eval="1"/>
         <field name="perm_unlink" eval="1"/>
         <field name="perm_read" eval="1"/>
     </record>   
-    <record id="model_access_amazon_categories" model="ir.model.access">
-        <field name="name">model.access.amazon.categories</field>
-        <field name="model_id" ref="odoo-amazon.model_amazon_categories"/>
+    <record id="model_access_product_category_amazon" model="ir.model.access">
+        <field name="name">model.access.product.category_amazon</field>
+        <field name="model_id" ref="odoo-amazon.model_product_category"/>
         <field name="group_id" ref=""/>
         <field name="perm_create" eval="1"/>
         <field name="perm_write" eval="1"/>

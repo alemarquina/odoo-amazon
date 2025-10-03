@@ -63,8 +63,8 @@
                             <group string="APP CREDENTIALS">
                                 <field name="amz_client_id"/>
                                 <field name="amz_client_secret" widget="password"/>
-                                <field name="amz_redirect_uri"/>
-                                </group>
+                                <field name="amz_redirect_uri"/>                                                                
+                            </group>
                             <group string="USER AUTHENTICATION">
                                 <field name="amz_user_nick"/>
                                 <field name="amz_user_id"/>
