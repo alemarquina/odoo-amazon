@@ -5,10 +5,12 @@
     'author': 'Team_Padawans',
     'category': 'State',
     'depends': [
+        'base',
         'product',
-        'vex_syncronizer',
-        'stock'
-        
+        'sale',        
+        'stock',
+        'contacts',
+        'vex_syncronizer',        
     ],
     'data': [
         'data/ir_cron.xml',
@@ -19,6 +21,7 @@
         'views/inherit_vex_instance.xml',
         'views/products_views.xml',
         'views/category_views.xml',
+        'views/sale_order_views.xml',
         'views/menus.xml',
     ],
     'demo': [

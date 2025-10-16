@@ -18,21 +18,21 @@
         <field name="name">Product Template</field>
         <field name="res_model">product.template</field>
         <field name="view_mode">tree,form</field>
+        <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
         <field name="view_ids" eval="[(5, 0, 0),
             (0, 0, {'view_mode': 'tree', 'view_id': ref('view_amazon_product_template_tree')}),
             (0, 0, {'view_mode': 'form', 'view_id': ref('odoo-amazon.product_template_view_form_amazon_specific')})
         ]"/>
-        <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
     </record>  
 
     <record id="action_amazon_product_variant" model="ir.actions.act_window">
         <field name="name">Product Variant</field>
         <field name="res_model">product.product</field>
-        <field name="view_mode">kanban,tree,form</field>
+        <field name="view_mode">tree,kanban</field>
         <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
         <field name="view_ids" eval="[(5, 0, 0),
-            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_amazon_product_variant_kanban')}),
-            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_amazon_product_variant_tree')})
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_amazon_product_variant_tree')}),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_amazon_product_variant_kanban')})
         ]"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
@@ -44,14 +44,19 @@
     <record id="action_amazon_orders" model="ir.actions.act_window">
         <field name="name">Orders</field>
         <field name="res_model">sale.order</field>
-        <field name="view_mode">kanban,form</field>
-        <field name="context">{'default_state_filter': 'all'}</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_amazon_sale_order_tree')}),            
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_amazon_sale_order_kanban')}),     
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_amazon_sale_order_form')}),     
+        ]"/>
     </record>
 
     <record id="action_amazon_clients" model="ir.actions.act_window">
         <field name="name">Clientes</field>
         <field name="res_model">res.partner</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">tree,form,kanban</field>
         <field name="domain">[("customer_rank", ">", 0)]</field>
         <field name="context">{"search_default_customer": 1}</field>
     </record>
