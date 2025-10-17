@@ -7,10 +7,11 @@
     'depends': [
         'base',
         'product',
-        'sale',        
+        'sale',    
+        'vex_syncronizer',
+        'sale_management',    
         'stock',
-        'contacts',
-        'vex_syncronizer',        
+        'contacts',  
     ],
     'data': [
         'data/ir_cron.xml',
@@ -18,11 +19,10 @@
         'wizard/wizard_action.xml',        
         'wizard/wizard_res_config_settings.xml',
         'views/inherit_products_template.xml',  
+        'views/sale_order_inherit.xml',
         'views/vex_instance_inherit.xml',
         'views/amz_product_template.xml',
-        'views/amz_product_category.xml',
-        'views/amz_sale_order.xml',
-        'views/amz_res_partner.xml',
+        'views/amz_product_category.xml',        
         'views/menus.xml',
     ],
     'demo': [

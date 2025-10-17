@@ -1,7 +1,9 @@
 from odoo import models, fields, api
 
-class ProductTemplate(models.Model):
-    _inherit = 'product.template'
+from .amz_marketplace_mixin import AmazonMarketplaceMixin
+
+class ProductTemplate(models.Model, AmazonMarketplaceMixin):
+    _inherit = ['product.template']
 
     amz_product_id = fields.Char(string='AMZ Product ID', help="The unique identifier for the product listing on Amazon.")
     amz_marketplace_id = fields.Char(string='Marketplace ID', help="The identifier for the marketplace where the item is listed (e.g., ATVPDKIKX0DER for US).")

@@ -41,16 +41,16 @@
         </field>
     </record>  
 
-    <record id="action_amazon_orders" model="ir.actions.act_window">
-        <field name="name">Orders</field>
-        <field name="res_model">sale.order</field>
-        <field name="view_mode">tree,kanban,form</field>
-        <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
-        <field name="view_ids" eval="[(5, 0, 0),
-            (0, 0, {'view_mode': 'tree', 'view_id': ref('sale_order_view_tree_amazon')}),            
-            (0, 0, {'view_mode': 'kanban', 'view_id': ref('sale_order_view_kanban_amazon')}),     
-            (0, 0, {'view_mode': 'form', 'view_id': ref('sale_order_view_form_amazon')}),     
-        ]"/>
+     <record id="action_amazon_orders" model="ir.actions.act_window">
+            <field name="name">Amazon Orders</field>
+            <field name="res_model">sale.order</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
+            <field name="context">{}</field>
+            <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'tree', 'view_id': ref('sale_order_view_tree_amazon')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('sale.view_order_form')}),
+            ]"/>
     </record>
 
     <record id="action_amazon_clients" model="ir.actions.act_window">
@@ -58,11 +58,6 @@
         <field name="res_model">res.partner</field>
         <field name="view_mode">tree,kanban,form</field>
         <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
-        <field name="view_ids" eval="[(5, 0, 0),
-            (0, 0, {'view_mode': 'tree', 'view_id': ref('res_partner_view_tree_amazon')}),            
-            (0, 0, {'view_mode': 'kanban', 'view_id': ref('res_partner_view_kanban_amazon')}),     
-            (0, 0, {'view_mode': 'form', 'view_id': ref('res_partner_view_form_amazon')}),     
-        ]"/>
     </record>
 
     <record id="action_amazon_categories" model="ir.actions.act_window">
