@@ -1,13 +1,28 @@
-from odoo import models, fields
+from odoo import models, fields, api
 import requests
 
 class VexInstanceInherit(models.Model):
     _inherit = 'vex.instance'
 
     store_type = fields.Selection(
-        selection_add=[('amazon', 'Amazon')],
-        ondelete={'amazon': 'cascade'}
+        [('amazon', 'Amazon')],      
     )
+
+    marketplace_ids = fields.Many2many(
+        'amazon.marketplace', 
+        string='Amazon Marketplaces'
+    ) 
+
+    @api.onchange('store_type')
+    def _onchange_store_type_amazon(self):
+        
+        self.marketplace_ids = [(5, 0, 0)] 
+        
+        if self.store_type == 'amazon':
+            amazon_marketplaces = self.env['amazon.marketplace'].search([]) 
+            
+            if amazon_marketplaces:
+                self.marketplace_ids = [(6, 0, amazon_marketplaces.ids)]
 
     # Initial Settings AMZ
 

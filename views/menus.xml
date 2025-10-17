@@ -32,7 +32,7 @@
         <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
         <field name="view_ids" eval="[(5, 0, 0),
             (0, 0, {'view_mode': 'tree', 'view_id': ref('view_amazon_product_variant_tree')}),
-            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_amazon_product_variant_kanban')})
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_amazon_product_variant_kanban')})            
         ]"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
@@ -47,25 +47,39 @@
         <field name="view_mode">tree,kanban,form</field>
         <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
         <field name="view_ids" eval="[(5, 0, 0),
-            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_amazon_sale_order_tree')}),            
-            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_amazon_sale_order_kanban')}),     
-            (0, 0, {'view_mode': 'form', 'view_id': ref('view_amazon_sale_order_form')}),     
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('sale_order_view_tree_amazon')}),            
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('sale_order_view_kanban_amazon')}),     
+            (0, 0, {'view_mode': 'form', 'view_id': ref('sale_order_view_form_amazon')}),     
         ]"/>
     </record>
 
     <record id="action_amazon_clients" model="ir.actions.act_window">
         <field name="name">Clientes</field>
         <field name="res_model">res.partner</field>
-        <field name="view_mode">tree,form,kanban</field>
-        <field name="domain">[("customer_rank", ">", 0)]</field>
-        <field name="context">{"search_default_customer": 1}</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('res_partner_view_tree_amazon')}),            
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('res_partner_view_kanban_amazon')}),     
+            (0, 0, {'view_mode': 'form', 'view_id': ref('res_partner_view_form_amazon')}),     
+        ]"/>
     </record>
 
     <record id="action_amazon_categories" model="ir.actions.act_window">
         <field name="name">Categories</field>
         <field name="res_model">product.category</field>
-        <field name="view_mode">tree,form</field>        
-    </record>   
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
+        <field name="view_ids" eval="[(5, 0, 0), 
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('product_category_view_tree_amazon')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('product_category_view_form_amazon')})           
+        ]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No categories found for the Amazon marketplace.
+            </p>
+        </field>
+    </record>
 
     <menuitem 
         id="menu_main_odoo_amazon_store"
