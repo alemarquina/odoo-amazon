@@ -80,11 +80,3 @@ class ProductTemplate(models.Model, AmazonMarketplaceMixin):
         ('QUALIFICATION_REQUIRED','Qualification Required'),
     ], string='Category', help="The category of the issue with the listing.")
 
-class AmazonProducts(models.Model):
-    _name = 'amazon.products'
-    _description = 'Amazon Products' 
-    _order = 'name'
-    name = fields.Char(
-        string='Name',
-        required=True,
-        help='Name of amazon')

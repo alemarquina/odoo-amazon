@@ -17,23 +17,25 @@
     <record id="action_amazon_product_template" model="ir.actions.act_window">
         <field name="name">Product Template</field>
         <field name="res_model">product.template</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">tree,kanban,form</field>
         <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
         <field name="view_ids" eval="[(5, 0, 0),
-            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_amazon_product_template_tree')}),
-            (0, 0, {'view_mode': 'form', 'view_id': ref('odoo-amazon.product_template_view_form_amazon_specific')})
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('product_template_view_tree_amazon')}),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('product_template_view_kanban_amazon')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('product_template_view_form_amazon')}),
         ]"/>
     </record>  
 
     <record id="action_amazon_product_variant" model="ir.actions.act_window">
         <field name="name">Product Variant</field>
         <field name="res_model">product.product</field>
-        <field name="view_mode">tree,kanban</field>
+        <field name="view_mode">tree,kanban,form</field>
         <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
         <field name="view_ids" eval="[(5, 0, 0),
-            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_amazon_product_variant_tree')}),
-            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_amazon_product_variant_kanban')})            
-        ]"/>
+                (0, 0, {'view_mode': 'tree', 'view_id': ref('product_product_view_tree_amazon')}),
+                (0, 0, {'view_mode': 'kanban', 'view_id': ref('product_product_view_kanban_amazon')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('product_product_view_form_amazon')}),
+            ]"/>       
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 No product variants were found for the Amazon marketplace.
@@ -42,7 +44,7 @@
     </record>  
 
      <record id="action_amazon_orders" model="ir.actions.act_window">
-            <field name="name">Amazon Orders</field>
+            <field name="name">Orders</field>
             <field name="res_model">sale.order</field>
             <field name="view_mode">tree,form</field>
             <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
@@ -54,10 +56,14 @@
     </record>
 
     <record id="action_amazon_clients" model="ir.actions.act_window">
-        <field name="name">Clientes</field>
+        <field name="name">Clients</field>
         <field name="res_model">res.partner</field>
-        <field name="view_mode">tree,kanban,form</field>
-        <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('marketplace_ids.name', '=', 'Amazon')]</field>    
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('res_partner_view_tree_amazon')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('res_partner_view_form_amazon')}),
+        ]"/>    
     </record>
 
     <record id="action_amazon_categories" model="ir.actions.act_window">
@@ -153,3 +159,4 @@
         action="action_open_vex_import_wizard_amazon"        
         />   
 </odoo>
+

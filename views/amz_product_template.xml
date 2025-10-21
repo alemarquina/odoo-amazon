@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- Product Template -->
-
-    <record id="view_amazon_product_template_tree" model="ir.ui.view">
-        <field name="name">product.template.tree.amazon</field>
+    <record id="product_template_view_tree_amazon" model="ir.ui.view">
+        <field name="name">product.template.view.tree.amazon</field>
         <field name="model">product.template</field>        
         <field name="arch" type="xml">
             <tree>
@@ -22,48 +20,91 @@
         </field>
     </record>   
 
-    <!-- Product Variant -->
-    
-    <record id="view_amazon_product_variant_tree" model="ir.ui.view">
-        <field name="name">product.product.tree.amazon</field>
-        <field name="model">product.product</field>
+    <record id="product_template_view_kanban_amazon" model="ir.ui.view">
+        <field name="name">product.template.view.kanban.amazon</field>
+        <field name="model">product.template</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="product.product_template_kanban_view"/>
         <field name="arch" type="xml">
-            <tree>
-                <field name="display_name" string="Product Name"/>
-                <field name="instance_id" string="Instance"/>
-                <field name="marketplace_ids" string="Marketplaces" widget="many2many_tags"/>                
-                <field name="list_price" string="Price"/>
-                <field name="virtual_available" string="Stock"/>
-            </tree>
+            <xpath expr="//kanban" position="inside">
+                
+            </xpath>
         </field>
     </record>
 
-    <record id="view_amazon_product_variant_kanban" model="ir.ui.view">
-        <field name="name">product.product.kanban.amazon</field>
-        <field name="model">product.product</field>
+    <record id="product_template_view_form_amazon" model="ir.ui.view">
+        <field name="name">product.template.view.form.amazon</field>
+        <field name="model">product.template</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
         <field name="arch" type="xml">
-            <kanban>
-                <field name="id"/>
-                <field name="image_128"/>
-                <field name="name"/>
-                <field name="lst_price"/>
-                <templates>
-                    <t t-name="kanban-box">
-                        <div class="oe_kanban_global_click">
-                            <div class="o_kanban_image">
-                                <img t-att-alt="record.name.value" t-att-src="kanban_image('product.product', 'image_128', record.id.raw_value)"/>
-                            </div>
-                            <div class="oe_kanban_details">
-                                <strong class="o_kanban_record_title"><field name="name"/></strong>
-                                <ul>
-                                    <li>Price: <field name="lst_price" widget="monetary"/></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </t>
-                </templates>
-            </kanban>
+        
+            <xpath expr="//form" position="inside">
+                
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <field name="is_amazon_marketplace" invisible="1"/>
+                <page string="Amazon Info" invisible="not is_amazon_marketplace">
+                    <notebook>
+                        <page string="General Information">
+                            <group string="General Info">
+                                <group>
+                                    <field name="amz_product_id"/>      
+                                    <field name="amz_marketplace_id" widget="badge" readonly="1"/>           
+                                    <field name="amz_site_id"/>
+                                    <field name="amz_status"/>
+                                    <field name="amz_substatus"/>
+                                    <field name="amz_listing_type"/>
+                                    <field name="amz_condition"/>
+                                    <field name="amz_title"/>
+                                    <field name="amz_product_url" widget="url"/>
+                                    <field name="amz_asin"/>
+                                    <field name="amz_product_type"/>
+                                    <field name="amz_condition_type"/>
+                                </group>
+                                <group>
+                                    <field name="amz_thumbnail_url" widget="url"/>
+                                    <field name="amz_domain_id"/>
+                                    <field name="amz_catalog_product_id"/>
+                                    <field name="amz_category_id"/>
+                                    <field name="amz_inventory_id"/>
+                                    <field name="amz_tags"/>
+                                    <field name="amz_channels"/>
+                                    <field name="amz_health_score"/>
+                                    <field name="amz_item_name"/>
+                                    <field name="amz_created_date"/>
+                                    <field name="amz_last_updated_date"/>
+                                    <field name="amz_main_image" widget="url"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Offers">
+                            <group>
+                                <field name="amz_offer_type"/>
+                                <field name="amz_price"/>
+                                <field name="amz_audience"/>
+                            </group>
+                        </page>
+                        <page string="Fulfillment Availability">
+                            <group>
+                                <field name="amz_fulfillment_channel"/>
+                                <field name="amz_quantity"/>
+                            </group>
+                        </page>
+                        <page string="Issues">
+                            <group>
+                                <field name="amz_code"/>
+                                <field name="amz_message"/>
+                                <field name="amz_severity"/>
+                                <field name="amz_category"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </page>
+            </xpath>
+
         </field>
     </record>
-    
+            
 </odoo>

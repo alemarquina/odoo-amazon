@@ -1,4 +1,4 @@
-from odoo import models, fields, api
+from odoo import models, fields
 
 class AmazonInstace(models.Model):
     _name = 'amazon.instance'
@@ -6,5 +6,4 @@ class AmazonInstace(models.Model):
     _description = 'Amazon Instance'
     
     name = fields.Char('Name', required=True)
-
 

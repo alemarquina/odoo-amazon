@@ -1,6 +1,7 @@
 from odoo import models, fields
 
-class InheritResPartner(models.Model):
+from .amz_marketplace_mixin import AmazonMarketplaceMixin
+
+class InheritResPartner(models.Model, AmazonMarketplaceMixin):
     _inherit = "res.partner"    
-    _description = 'Amazon Clients' 
-    _order = 'name' 
+

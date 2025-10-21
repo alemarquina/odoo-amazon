@@ -6,17 +6,16 @@
         <field name="model">sale.order</field>
         <field name="arch" type="xml">
             <tree string="Orders">
+                <field name="name"/>
                 <field name="amz_order_id"/>
                 <field name="instance_id" string="Instance"/>
                 <field name="marketplace_ids" string="Marketplaces" widget="many2many_tags"/>
                 <field name="buyer_name"/>
+                <field name="order_status"/>    
                 <field name="purchase_date"/>
-                <field name="last_update_date"/>
-                <field name="order_status"/>
-                <field name="fulfillment_channel"/>
-                <field name="sales_channel"/>                
-                <field name="order_total"/>
-                <field name="currency_code"/>       
+                <field name="last_update_date"/>                                                                        
+                <field name="state"/> 
+                <field name="order_total"/>                
             </tree>
         </field>
     </record>

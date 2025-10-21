@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_product_view_tree_amazon" model="ir.ui.view">
+        <field name="name">product.product.view.tree.amazon</field>
+        <field name="model">product.product</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="display_name" string="Product Name"/>
+                <field name="instance_id" string="Instance"/>
+                <field name="marketplace_ids" string="Marketplaces" widget="many2many_tags"/>                
+                <field name="list_price" string="Price"/>
+                <field name="virtual_available" string="Stock"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="product_product_view_kanban_amazon" model="ir.ui.view">
+        <field name="name">product.product.view.kanban_amazon</field>
+        <field name="model">product.product</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="product.product_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="inside">
+                
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_product_view_form_amazon" model="ir.ui.view">
+        <field name="name">product.product.view.form.amazon</field>
+        <field name="model">product.product</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                
+            </xpath>
+        </field>
+    </record>
+    
+
+</odoo>

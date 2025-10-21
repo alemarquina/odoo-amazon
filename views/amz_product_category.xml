@@ -4,10 +4,11 @@
     <record id="product_category_view_tree_amazon" model="ir.ui.view">
         <field name="name">product.category.view.tree.amazon</field>
         <field name="model">product.category</field>
+        <field name="mode">primary</field>
         <field name="inherit_id" ref="product.product_category_list_view"/>
         <field name="arch" type="xml">
             <xpath expr="//tree" position="inside">
-            
+                
             </xpath>
         </field>
     </record>
@@ -15,6 +16,7 @@
     <record id="product_category_view_form_amazon" model="ir.ui.view">
         <field name="name">product.category.view.form.amazon</field>
         <field name="model">product.category</field>
+        <field name="mode">primary</field>
         <field name="inherit_id" ref="product.product_category_form_view"/>
         <field name="arch" type="xml">        
             <xpath expr="//form" position="inside">
