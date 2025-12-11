@@ -1,4 +1,4 @@
-# odoo-amazon
+# Odoo + Amazon
 
 Odoo Amazon es un módulo que brinda una solución Middle-ware (Intermediaria) que centraliza la gestión de ventas de Amazon dentro de Odoo
 
@@ -8,6 +8,8 @@ Odoo Amazon es un módulo que brinda una solución Middle-ware (Intermediaria) q
 *  **Gestión Centralizada Multicuenta**: Controla todas las tiendas y mercados internacionales (EE.UU., MX, etc.) desde un único panel en Odoo, identificando automáticamente el origen de cada operación.
 *  **Automatización de Pedidos**: Sincroniza automáticamente las órdenes de venta desde Amazon hacia Odoo, clasificándolas visualmente por su logística (FBA o FBM) y estado para eliminar la carga manual de datos.
 *  **Sincronización de Productos**: Visualiza datos clave como ASIN, precios y estado del inventario directamente en la ficha de Odoo, protegiendo la información crítica contra modificaciones accidentales.
+
+## Tecnologías utilizadas
 
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
 
